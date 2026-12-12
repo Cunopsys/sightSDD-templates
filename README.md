@@ -1,101 +1,105 @@
 # sightSDD
 
-**Spec-Driven Development для разработчиков и AI-агентов**
+**Spec-Driven Development for developers and AI agents**
 
-sightSDD — набор шаблонов и инструкций для разработки по спецификациям. С их помощью вы описываете, как должна работать функция, разбиваете работу на задачи и заранее определяете, как проверить результат.
+**English** · [Русский](README.ru.md)
 
-Договорённости хранятся рядом с кодом в **Markdown и Git**. Если завтра задачу подхватит другой разработчик или вы начнёте новый чат, из спецификации и журнала будет видно, что согласовано, что уже проверили и с чего продолжить.
+sightSDD gives you Markdown templates and a workflow for describing how a feature should work, breaking it into tasks, and deciding how to test it before you write code.
 
-Для небольшой правки достаточно короткой спецификации и журнала. Для большой функции есть шаблоны требований, плана и задач. Устанавливать дополнительные программы для ведения спецификаций не нужно.
+Keep decisions alongside the code in **Markdown and Git**. When another developer takes over or you start a new chat, the specification and journal show what you agreed on, what you tested, and where to pick up.
 
-## Пример из интернет-магазина
+For a small change, a short spec and a journal are enough. For a larger feature, use separate templates for requirements, a plan, and tasks. You can manage all of them with Git and a text editor.
 
-Представьте, что вы разрабатываете интернет-магазин. Покупатель выбирает между двумя рюкзаками и хочет отложить оба, чтобы вернуться к ним позже. В каталоге пока есть только кнопка «В корзину».
+## An example from an online store
 
-Вы просите разработчика или AI-агента добавить «Избранное». Что значит «позже»? Должен ли покупатель увидеть свой список на телефоне, если выбирал рюкзаки на ноутбуке?
+Imagine you're building an online store. A shopper is deciding between two backpacks and wants to save both for later. The only button on each product card is “Add to cart.”
 
-Для первой версии вы договариваетесь о простом сценарии.
+You ask a developer or an AI agent to add Favorites. What does “later” mean? Should shoppers see their favorites on a phone if they saved them on a laptop?
 
-> Покупатель без регистрации может добавить товар в избранное и убрать его оттуда. Список сохраняется в этом браузере после обновления страницы. Синхронизацию между устройствами отложим.
+You agree on a first version.
 
-| Что делает покупатель | Что он должен увидеть |
+> Shoppers can add and remove favorites without an account. Their list survives a page refresh in the same browser. Syncing across devices can wait.
+
+| What the shopper does | What they should see |
 | --- | --- |
-| Добавляет синий и зелёный рюкзаки в избранное | В списке два рюкзака, каждый встречается один раз. Корзина не изменилась. |
-| Обновляет страницу и снова открывает избранное | Оба рюкзака на месте. |
-| Убирает синий рюкзак и обновляет страницу | В избранном остался только зелёный рюкзак. |
+| Adds the blue and green backpacks to Favorites | Both backpacks appear exactly once. The cart stays the same. |
+| Refreshes the page and opens Favorites again | Both backpacks are still there. |
+| Removes the blue backpack and refreshes the page | Only the green backpack remains. |
 
-Если сердечко на карточке закрашивается, а после обновления список пуст, уже понятно, какой сценарий нужно исправить.
+If the heart icon lights up but the list is empty after a refresh, you know exactly which scenario failed.
 
-[Пройти пример по шагам](#как-разработать-избранное) · [Подготовить свой проект](#подготовка-проекта)
+[Follow the example](#build-favorites-step-by-step) · [Set up your project](#set-up-your-project)
 
-## Полезные ссылки
+## Useful links
 
-| Задача | С чего начать |
+| Task | Where to start |
 | --- | --- |
-| Выбрать шаблон или провести проверку | [Руководство](SDD/README.md) |
-| Поручить работу агенту | [Стартовый запрос](SDD/PROMPT.md) и [правила агента](AGENTS.md) |
-| Возобновить чужую задачу | [Передача работы](SDD/skills/handoff.md) |
+| Choose a template or review a change | [Guide](en/SDD/README.md) |
+| Give an agent a task | [Starter prompt](en/SDD/PROMPT.md) and [agent instructions](en/AGENTS.md) |
+| Pick up someone else's work | [Handoff guide](en/SDD/skills/handoff.md) |
 
-## Подготовка проекта
+## Set up your project
 
-1. Скопируйте каталог `SDD/` и файлы `AGENTS.md`, `docs/future.md` в корень проекта. Если такие пути уже есть, сравните содержимое в отдельной ветке. Объедините инструкции без потери действующих ограничений. Этот README оставьте справочником рядом с проектом. Заменять README своего продукта не требуется.
-2. Если репозиторий ещё не создан, выполните `git init`. Договоритесь, кто принимает решения и кто вносит их в журнал. При работе в одиночку отмечайте собственные решения как `self-approved`. Для изменений правил или состояния нужен ещё и [независимый проверяющий](SDD/skills/independent-review.md).
-3. Скопируйте [шаблон описания продукта](SDD/prd/core-TEMPLATE.md) в `SDD/prd/core.md`. Кратко опишите аудиторию, цель, ограничения и признаки успеха. Для работы с агентом начните с [подготовки PRD](SDD/prd/prompts/generate.md). Проверьте текст и зафиксируйте решение.
-4. Заполните [правила проекта](SDD/AGENTS.md), [конституцию](SDD/specs/constitution.md) и [архитектуру](SDD/specs/architecture.md). Достаточно описать действующие решения. Добавьте в [реестр](SDD/specs/resources.md) ресурсы первой задачи. Сохраните изменения в Git. Человек утверждает основу проекта на Gate 1 и отдельно реестр (`registry`).
-5. На каждой проверке оценивайте содержимое конкретного коммита. Его полный идентификатор показывает `git rev-parse HEAD`. [Как записать решение](SDD/approvals/README.md). Одобренные документы получают статус `approved`.
+Download the [English kit](https://github.com/Cunopsys/sightSDD-templates/releases/latest/download/sightSDD-templates-en.zip) or open the `en/` directory in this repository. All project paths below are relative to your project root. If you already use version 0.2.x, keep your current layout and compare your files with the contents of `ru/`. Preserve your completed documents, decisions, and journals.
 
-## Как разработать «Избранное»
+1. Copy the `SDD/` directory, `AGENTS.md`, and `docs/future.md` into your project root. If those paths exist, compare them on a separate branch and merge the instructions while preserving existing constraints. Keep this README as a reference and keep your product's README in place.
+2. Run `git init` if you don't have a repository yet. Decide who approves changes and who records the decisions. If you're working alone, mark your own approvals as `self-approved`. Changes to rules or state also need an [independent reviewer](en/SDD/skills/independent-review.md).
+3. Copy the [product requirements template](en/SDD/prd/core-TEMPLATE.md) to `SDD/prd/core.md`. Describe the audience, goal, constraints, and signs of success. To draft it with an agent, use the [PRD prompt](en/SDD/prd/prompts/generate.md). Commit the draft, review that commit, and record the decision.
+4. Fill in the [project rules](en/SDD/AGENTS.md), [constitution](en/SDD/specs/constitution.md), and [architecture](en/SDD/specs/architecture.md). Document the decisions already in force. Add the resources for your first task to the [registry](en/SDD/specs/resources.md). Commit the files. A human approves the project foundations at Gate 1 and the registry separately (`registry`).
+5. Review a specific commit at each gate. Use `git rev-parse HEAD` to get its full ID. [Record the decision](en/SDD/approvals/README.md) and mark approved documents as `approved`.
 
-В подготовленном проекте выберите тип `feat` и [профиль разработки](SDD/profiles/dev.md). В нашем примере за карточки товаров и список избранного отвечает компонент каталога `cmp:catalog` из [реестра ресурсов](SDD/specs/resources.md).
+## Build Favorites step by step
 
-### 1. Создайте спецификацию
+Once the project is set up, choose the `feat` type and the [development profile](en/SDD/profiles/dev.md). In this example the catalog component, `cmp:catalog` in the [resource registry](en/SDD/specs/resources.md), owns both the product cards and the list of favorites.
 
-В отдельной ветке создайте каталог `SDD/specs/feat-favorites/`. Скопируйте в него [требования](SDD/specs/templates/feature/requirements.md), [план](SDD/specs/templates/feature/plan.md), [задачи](SDD/specs/templates/feature/tasks.md) и [журнал](SDD/specs/templates/journal.md). В [индексе](SDD/specs/INDEX.md) добавьте строку со ссылкой на `feat-favorites/requirements.md` и статусом `draft`. Обновляйте эту строку при смене статуса.
+### 1. Create a specification
 
-### 2. Согласуйте поведение (Gate 2)
+On a separate branch, create `SDD/specs/feat-favorites/`. Copy the [requirements](en/SDD/specs/templates/feature/requirements.md), [plan](en/SDD/specs/templates/feature/plan.md), [tasks](en/SDD/specs/templates/feature/tasks.md), and [journal](en/SDD/specs/templates/journal.md) templates into it. Add a `draft` entry to the [index](en/SDD/specs/INDEX.md) linking to `feat-favorites/requirements.md`. Update that entry whenever the status changes.
 
-В `requirements.md` укажите ID `feat-favorites`, владельца и сценарий покупателя. Перенесите договорённости в проверяемые требования.
+### 2. Agree on the behavior (Gate 2)
 
-| ID | Что проверить |
+In `requirements.md`, enter the ID `feat-favorites`, the owner, and the shopper's story. Turn your decisions into testable requirements.
+
+| ID | What to verify |
 | --- | --- |
-| REQ-01 | Покупатель добавляет товар из карточки без входа в аккаунт. Товар появляется в избранном один раз. Содержимое корзины не меняется. |
-| REQ-02 | После обновления страницы список сохраняется. Если убрать один товар и обновить страницу ещё раз, остальные остаются в списке. |
-| REQ-03 | Если браузер запрещает сохранение, покупатель видит сообщение «Не удалось сохранить избранное». Карточка не показывает товар как добавленный. |
-| NFR-01 | При добавлении и удалении товара в загруженном каталоге магазин отправляет 0 запросов к серверу для изменения избранного. |
+| REQ-01 | A shopper can save a product from its card without signing in. The product appears only once in Favorites. The cart stays the same. |
+| REQ-02 | The list survives a page refresh. After the shopper removes one item and refreshes again, the other items remain. |
+| REQ-03 | If the browser blocks storage, the shopper sees “Could not save favorites.” The card still shows the item as unsaved. |
+| NFR-01 | Once the catalog has loaded, adding or removing a favorite makes 0 server requests to update Favorites. |
 
-Переведите требования в `in-review` и сделайте коммит. Владелец проверяет сценарии, [записывает решение](SDD/approvals/README.md) для этого коммита и при согласии ставит `approved`.
+Set the requirements to `in-review` and commit them. The owner checks the scenarios, [records a decision](en/SDD/approvals/README.md) for that commit, and sets the status to `approved` if they agree.
 
-### 3. Разбейте работу на задачи (Gate 3)
+### 3. Break the work into tasks (Gate 3)
 
-В `plan.md` опишите, как хранить уникальные ID товаров в браузере, как обработать ошибку записи и как откатить изменение. Укажите `resources: [cmp:catalog]`. В `tasks.md` свяжите задачи с требованиями.
+In `plan.md`, describe how to store unique product IDs in the browser, handle a failed write, and roll back the change. Set `resources: [cmp:catalog]`. Link the tasks in `tasks.md` to their requirements.
 
 ```markdown
-- [ ] T-01 [P0] Добавить кнопку на карточку и список избранного. Проверить отсутствие дублей → REQ-01 (deps: —)
-- [ ] T-02 [P0] Сохранять список и удалять выбранный товар. Проверить обновление страницы → REQ-02 (deps: T-01)
-- [ ] T-03 [P0] Обработать ошибку записи и проверить сообщение на карточке → REQ-03 (deps: T-02)
-- [ ] T-04 [P1] Измерить число запросов по NFR-01 при добавлении и удалении товара → REQ-01, REQ-02 (deps: T-02)
+- [ ] T-01 [P0] Add the button and the Favorites list. Check for duplicates → REQ-01 (deps: —)
+- [ ] T-02 [P0] Save the list and support removing an item. Check the result after a refresh → REQ-02 (deps: T-01)
+- [ ] T-03 [P0] Handle a failed write and check the message on the product card → REQ-03 (deps: T-02)
+- [ ] T-04 [P1] Count requests for NFR-01 when adding and removing an item → REQ-01, REQ-02 (deps: T-02)
 ```
 
-Человек утверждает план вместе с задачами и назначает исполнителя в `journal.md`.
+A human approves the plan and tasks together and records assignments in `journal.md`.
 
-### 4. Передайте задачу и проверьте результат
+### 4. Assign a task and verify the result
 
-Так можно поручить второй шаг AI-агенту после приёмки первого.
+Once the first task has been accepted, you can give an AI agent the second task.
 
-> Прочитай `AGENTS.md` и спецификацию `SDD/specs/feat-favorites/`. Выполни назначенную тебе T-02. Добавь тест, который удаляет один из двух товаров и проверяет список после перезагрузки. Запиши в журнал, какую версию проверил и что получилось.
+> Read `AGENTS.md` and the spec in `SDD/specs/feat-favorites/`. Complete your assigned task T-02. Add a test that removes one of two items and checks the list after a refresh. Record the revision you tested and the result in the journal.
 
-Когда все задачи выполнены, проверьте сценарии с рюкзаками из таблицы. Затем запретите запись в хранилище браузера и попробуйте добавить ещё один товар. Для проверки NFR-01 разрешите запись и посмотрите сетевые запросы при добавлении и удалении товара. В журнал внесите полный идентификатор проверенного коммита (`git rev-parse HEAD`), действия, ожидаемый и фактический результаты.
+When all tasks are complete, try the backpack scenarios above. Then block browser storage and try to save another item. For NFR-01, allow storage again and watch the network requests while adding and removing an item. Record the full commit ID (`git rev-parse HEAD`), steps, expected results, and actual results in the journal.
 
-### 5. Примите работу (Gate 4)
+### 5. Review the finished feature (Gate 4)
 
-Если после перезагрузки удалённый рюкзак появился снова, запишите [замечание](SDD/skills/remark-channel.md) по REQ-02. После исправления повторите проверку на новом коммите. Поскольку функция меняет сохранённые данные, приложите [независимое заключение](SDD/skills/independent-review.md) и результаты [контрольной правки](SDD/skills/probe-with-mutation.md).
+If the blue backpack reappears after a refresh, [record a review comment](en/SDD/skills/remark-channel.md) against REQ-02. Test the fix on the new commit. Since the feature changes stored data, include an [independent review](en/SDD/skills/independent-review.md) and the results of a [mutation check](en/SDD/skills/probe-with-mutation.md).
 
-Человек сверяет журнал с требованиями и [критериями готовности](SDD/specs/definition-of-done.md). После успешной приёмки он фиксирует решение для проверенной версии, ставит `done` в `requirements.md` и обновляет индекс.
+A human checks the journal against the requirements and the [definition of done](en/SDD/specs/definition-of-done.md). On acceptance, they record the decision for the reviewed revision, set `requirements.md` to `done`, and update the index.
 
-## Когда работают несколько человек
+## Working with others
 
-До начала работы согласуйте области изменений. Назначения сверяйте по общей ветке и журналам. У двух участников могут оказаться разные копии плана. Если один меняет общий файл или контракт, договоритесь о порядке и обновите копии до начала следующей задачи.
+Agree on the scope of each change before starting. Check the shared branch and journals for assignments. Two contributors may have different versions of the plan. If either of you needs to change a shared file or contract, agree on the order of work and update both copies before starting the next task.
 
-## Лицензия
+## License
 
 [Apache License 2.0](LICENSE).
