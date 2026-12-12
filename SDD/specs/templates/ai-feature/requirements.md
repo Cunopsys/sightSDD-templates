@@ -1,78 +1,71 @@
 ---
-schema_version: 1
-id: {{ID}}
-uid: {{UID}}
-seq: {{SEQ}}
+id: "{{ID}}"
 type: ai
 status: draft
-origin: none          # или [KPI-NN, PS-NN] | prd/initiatives/<file> | incident:<id>
-owner: {{OWNER}}
-created: {{DATE}}
+origin: none
+owner: "{{OWNER}}"
+created: "{{DATE}}"
 ---
 
-# Requirements: {{TITLE}} (AI feature)
+# Функция с моделью — {{TITLE}}
 
-## Problem
+> ID совпадает с именем каталога `SDD/specs/ai-<slug>/`. В `origin` укажите ID из PRD, путь к инициативе, ссылку вида `incident:<id>` или `none`.
+> Перед Gate 2 удалите пустые строки шаблона и закройте вопросы, блокирующие решение.
+
+## Проблема
 
 {{PROBLEM}}
 
-## User Stories
+## Пользовательский сценарий US-01
 
-### US-1: {{US_TITLE}} [P0]
+Как {{ROLE}}, хочу {{CAPABILITY}}, чтобы {{BENEFIT}}.
 
-**As a** {{ROLE}}, **I want** {{CAPABILITY}}, **so that** {{BENEFIT}}
+- Дано {{PRECONDITION}}. Когда {{ACTION}}, тогда {{RESULT}}.
+- Дано, что модель недоступна. Когда {{ACTION}}, тогда {{FALLBACK_RESULT}}.
 
-**Acceptance Criteria:**
-- Given {{PRECONDITION}}, when {{ACTION}}, then {{RESULT}}
-- Given модель недоступна, when {{ACTION}}, then {{FALLBACK_RESULT}}
+## Требования
 
-## Functional Requirements
+| ID | Требование | Приоритет | Сценарий |
+|---|---|---|---|
+| REQ-01 | {{REQUIREMENT}} | P0 | US-01 |
+| REQ-02 | При недоступности модели или непригодном ответе включается согласованный резервный сценарий | P0 | US-01 |
 
-| ID | Требование | Приоритет | US |
-|----|-----------|-----------|-----|
-| REQ-01 | {{REQUIREMENT}} | P0 | US-1 |
+## Качество ответов
 
-## AI Quality Requirements
+Укажите способ сравнения с эталоном и правила разбора неоднозначных случаев.
 
-<!-- Что считается «достаточно хорошим» ответом модели — числами. -->
+| ID | Метрика качества | Метод измерения | Порог |
+|---|---|---|---|
+| AIQ-01 | {{QUALITY_METRIC}} | {{EVAL_METHOD}} | {{QUALITY_TARGET}} |
+| AIQ-02 | Доля ответов с неподтверждёнными утверждениями | {{FACT_CHECK_METHOD}} | ≤ {{ERROR_LIMIT}} |
 
-| ID | Метрика качества | Как измеряем | Порог |
-|----|------------------|--------------|-------|
-| AIQ-01 | {{QUALITY_METRIC}} | {{EVAL_METHOD}} | {{THRESHOLD}} |
-| AIQ-02 | Hallucination rate | {{EVAL_METHOD}} | ≤ {{THRESHOLD}} |
+## Время и стоимость
 
-## Non-Functional Requirements
+| ID | Показатель | Условия измерения | Целевое значение |
+|---|---|---|---|
+| NFR-01 | Задержка p95 | {{WORKLOAD}} | {{LATENCY_TARGET}} |
+| NFR-02 | Стоимость 1000 запросов | {{USAGE_PROFILE}} | ≤ {{COST_TARGET}} |
 
-| ID | Категория | Метрика | Целевое значение |
-|----|-----------|---------|------------------|
-| NFR-01 | Latency | {{METRIC}} | {{TARGET}} |
-| NFR-02 | Cost | стоимость / 1000 запросов | ≤ {{COST_TARGET}} |
-
-## Edge Cases
+## Граничные случаи
 
 | Сценарий | Ожидаемое поведение | Приоритет |
-|----------|--------------------|-----------|
-| Модель вернула невалидный/пустой ответ | {{BEHAVIOR}} | P0 |
-| Вход превышает контекст | {{BEHAVIOR}} | P1 |
-| Prompt injection во входных данных | {{BEHAVIOR}} | P0 |
+|---|---|---|
+| Ответ пуст или имеет неверный формат | {{INVALID_BEHAVIOR}} | P0 |
+| Вход превышает размер контекста | {{OVERFLOW_BEHAVIOR}} | P1 |
+| В данных встречаются посторонние инструкции | {{UNTRUSTED_INPUT_BEHAVIOR}} | P0 |
 
-## Out of Scope
+## Вне границ работы
 
-- {{OUT_OF_SCOPE_1}}
+{{OUT_OF_SCOPE_1}}
 
-## Open Questions
+## Открытые вопросы
 
-| # | Вопрос | Владелец | Статус |
-|---|--------|----------|--------|
-| 1 | {{QUESTION}} | {{OWNER}} | open |
+| ID | Вопрос | Ответственный | Срок | Статус |
+|---|---|---|---|---|
+| OQ-01 | {{QUESTION}} | {{OWNER}} | {{DEADLINE}} | open |
 
-## DONE (pass/fail критерии)
+## DONE
 
-<!-- Приёмка по критериям самой спеки: `sdd approve gate4` отказывает, пока пункт не отмечен `[x]`.
-     Пункт может нести машинное условие вида `check: evidence:e2e | file:<путь> |
-     grep:<путь>:<regex> | absent:<путь>:<regex>`, записанное в HTML-комментарии в конце строки
-     пункта. -->
-
-- [ ] {{DONE_1}}
-- [ ] {{DONE_2}}
-- [ ] `sdd validate` чист; артефакты класса по `specs/definition-of-done.md` на месте
+- [ ] На согласованном наборе достигнуты пороги AIQ-01 и AIQ-02.
+- [ ] Проверены ограничения NFR-01 и NFR-02, обработка непригодного ответа и работа без модели.
+- [ ] В `journal.md` записаны результаты проверок и полная ревизия. Выполнены критерии `SDD/specs/definition-of-done.md` для `ai`.

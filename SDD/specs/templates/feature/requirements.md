@@ -1,71 +1,60 @@
 ---
-schema_version: 1
-id: {{ID}}
-uid: {{UID}}
-seq: {{SEQ}}
+id: "{{ID}}"
 type: feat
 status: draft
-origin: none          # или [KPI-NN, PS-NN] | prd/initiatives/<file> | incident:<id>
-owner: {{OWNER}}
-created: {{DATE}}
+origin: none
+owner: "{{OWNER}}"
+created: "{{DATE}}"
 ---
 
-# Requirements: {{TITLE}}
+# Новая возможность — {{TITLE}}
 
-## Problem
+> ID совпадает с именем каталога `SDD/specs/feat-<slug>/`. В `origin` укажите ID из PRD, путь к инициативе, ссылку вида `incident:<id>` или `none`.
+> Перед Gate 2 удалите пустые строки шаблона и закройте вопросы, блокирующие решение.
 
-<!-- Почему делаем. 2–4 предложения; бизнес-контекст — ссылкой на origin, не копией. -->
+## Проблема
+
 {{PROBLEM}}
 
-## User Stories
+## Пользовательский сценарий US-01
 
-### US-1: {{US_TITLE}} [P0]
+Как {{ROLE}}, хочу {{CAPABILITY}}, чтобы {{BENEFIT}}.
 
-**As a** {{ROLE}}, **I want** {{CAPABILITY}}, **so that** {{BENEFIT}}
+- Дано {{PRECONDITION}}. Когда {{ACTION}}, тогда {{RESULT}}.
+- Дано {{ERROR_PRECONDITION}}. Когда {{ACTION}}, тогда {{ERROR_RESULT}}.
 
-**Acceptance Criteria:**
-- Given {{PRECONDITION}}, when {{ACTION}}, then {{RESULT}}
-- Given {{ERROR_PRECONDITION}}, when {{ACTION}}, then {{ERROR_RESULT}}
+## Требования
 
-## Functional Requirements
+Сохраняйте номера требований при правках. Из другой спецификации ссылайтесь в форме `<type>-<slug>#REQ-01`.
 
-<!-- REQ-ID локальны для спеки; извне ссылаться как {{ID}}#REQ-01. Не перенумеровывать. -->
+| ID | Требование | Приоритет | Сценарий |
+|---|---|---|---|
+| REQ-01 | {{REQUIREMENT}} | P0 | US-01 |
 
-| ID | Требование | Приоритет | US |
-|----|-----------|-----------|-----|
-| REQ-01 | {{REQUIREMENT}} | P0 | US-1 |
+## Измеримые ограничения
 
-## Non-Functional Requirements
+| ID | Показатель | Нагрузка и окно | Целевое значение с единицей |
+|---|---|---|---|
+| NFR-01 | {{METRIC}} | {{WORKLOAD}} | {{TARGET}} |
 
-<!-- Только числа: «< 200ms p95», не «быстро». -->
+## Граничные случаи
 
-| ID | Категория | Метрика | Целевое значение |
-|----|-----------|---------|------------------|
-| NFR-01 | Performance | {{METRIC}} | {{TARGET}} |
+| Случай | Ожидаемое поведение | Приоритет |
+|---|---|---|
+| {{EDGE_CASE}} | {{BEHAVIOR}} | P1 |
 
-## Edge Cases
+## Вне границ работы
 
-| Сценарий | Ожидаемое поведение | Приоритет |
-|----------|--------------------|-----------|
-| {{EDGE_CASE}} | {{BEHAVIOR}} | P0/P1/P2 |
+{{OUT_OF_SCOPE_1}}
 
-## Out of Scope
+## Открытые вопросы
 
-- {{OUT_OF_SCOPE_1}}
+| ID | Вопрос | Ответственный | Срок | Статус |
+|---|---|---|---|---|
+| OQ-01 | {{QUESTION}} | {{OWNER}} | {{DEADLINE}} | open |
 
-## Open Questions
+## DONE
 
-| # | Вопрос | Владелец | Статус |
-|---|--------|----------|--------|
-| 1 | {{QUESTION}} | {{OWNER}} | open |
-
-## DONE (pass/fail критерии)
-
-<!-- Приёмка по критериям самой спеки: `sdd approve gate4` отказывает, пока пункт не отмечен `[x]`.
-     Пункт может нести машинное условие вида `check: evidence:e2e | file:<путь> |
-     grep:<путь>:<regex> | absent:<путь>:<regex>`, записанное в HTML-комментарии в конце строки
-     пункта. -->
-
-- [ ] {{DONE_1}}
-- [ ] {{DONE_2}}
-- [ ] `sdd validate` чист; артефакты класса по `specs/definition-of-done.md` на месте
+- [ ] Подтверждены положительный и отрицательный сценарии US-01. Проверен граничный случай.
+- [ ] Результат измерения NFR-01 укладывается в согласованную границу.
+- [ ] В `journal.md` записаны результаты проверок и полная ревизия. Выполнены критерии `SDD/specs/definition-of-done.md` для `feat`.

@@ -1,49 +1,52 @@
 ---
 id: constitution
 status: draft
-owner: {{OWNER}}
+owner: "{{OWNER}}"
 ---
 
-# Project Constitution
+# Конституция проекта
 
-> Неизменяемые принципы проекта. Заполняется агентом на Phase 1, одобряется на GATE 1.
-> Изменение после одобрения: обоснование + ревью владельца + пере-approve (валидатор
-> потребует его сам — хеш изменится). Значимые изменения фиксируются ADR.
-> Команды build/test/lint живут ТОЛЬКО в AGENTS.md (здесь не дублируются).
+Зафиксируйте технические принципы, по которым команда оценивает планы и результаты. На Gate 1 их утверждает человек. Для последующей правки укажите причину, затронутые решения и владельца, верните документ в `in-review` и повторите согласование. Существенные решения оформляйте в `SDD/adr/`.
 
-## Article I: Technology Stack
+## Технологии и версии
 
-- Language: {{LANGUAGE_AND_VERSION}}
-- Framework: {{FRAMEWORK_AND_VERSION}}
-- Database: {{DATABASE_AND_VERSION}}
-- Package Manager: {{PACKAGE_MANAGER}}
+| Область | Выбор и версия |
+|---|---|
+| Язык | {{LANGUAGE_AND_VERSION}} |
+| Фреймворк | {{FRAMEWORK_AND_VERSION}} |
+| База данных | {{DATABASE_AND_VERSION}} |
+| Управление зависимостями | {{PACKAGE_MANAGER}} |
 
-## Article II: Architecture Principles
+## Архитектурные принципы
 
-<!-- Технические принципы. Продуктовые принципы (AP-NN) — в prd/core.md, не дублировать. -->
 - {{ARCH_PRINCIPLE_1}}
 - {{ARCH_PRINCIPLE_2}}
 
-## Article III: Testing
+Связанные продуктовые принципы указывайте по ID `AP-NN` из `SDD/prd/core.md`.
 
-- Подход: {{TESTING_APPROACH}}
-- Минимальное покрытие: {{COVERAGE_PERCENT}}%
-- Стратегия: {{TESTING_STRATEGY}}
+## Проверка качества
 
-## Article IV: Code Standards
+- Подход к тестированию — {{TESTING_APPROACH}}.
+- Минимальное покрытие и способ измерения — {{COVERAGE_PERCENT}}%, {{COVERAGE_METHOD}}.
+- Какие сценарии проверяем перед приёмкой — {{TESTING_STRATEGY}}.
 
-- Formatter: {{FORMATTER}}
-- Linter: {{LINTER}}
+Храните команды сборки, тестирования и проверки стиля в правилах проекта `SDD/AGENTS.md`.
+
+## Стандарты кода
+
+- Форматирование — {{FORMATTER}}.
+- Проверка стиля — {{LINTER}}.
 - {{CODE_STANDARD_1}}
 - {{CODE_STANDARD_2}}
 
-## Article V: Security
+## Безопасность
 
 - {{SECURITY_RULE_1}}
-- Secrets никогда не хардкодятся
-- OWASP Top 10 как baseline
+- Значения секретов не помещают в код, документы, журналы и историю Git.
+- Для веб-приложений укажите, какие риски из OWASP Top 10 относятся к проекту и как команда их учитывает.
 
-## Article VI: Performance Budgets
+## Ограничения производительности
 
-<!-- Глобальные бюджеты. Метрики конкретных фич — в plan.md их спеков. -->
-- {{PERF_BUDGET_1}}
+| Показатель | Нагрузка и окно измерения | Допустимая граница |
+|---|---|---|
+| {{METRIC}} | {{WORKLOAD}} | {{PERF_BUDGET_1}} |

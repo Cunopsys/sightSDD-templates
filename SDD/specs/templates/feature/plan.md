@@ -1,54 +1,43 @@
 ---
-id: {{ID}}
+id: "{{ID}}"
 doc: plan
 status: draft
-resources: []        # kind:name из реестра ресурсов (specs/resources.md)
+resources: []
 ---
 
-# Plan: {{TITLE}}
+# План — {{TITLE}}
 
-## Approach
+> Укажите в `resources` затрагиваемые `kind:name` из `SDD/specs/resources.md`. Если список пуст, объясните причину. Подготовьте `tasks.md` до Gate 3.
 
-<!-- Как реализуем, в 3–6 предложениях. Альтернативы и trade-off'ы — в ADR. -->
+## Способ реализации
+
 {{APPROACH}}
 
-## Architecture Decisions
+| Значимое решение | Обоснование и альтернативы |
+|---|---|
+| {{DECISION}} | `SDD/adr/{{YYYYMMDD}}-{{SLUG}}.md` |
 
-<!-- Каждое значимое решение = ADR. Здесь только ссылки. -->
+## Данные и интерфейсы
 
-| Решение | ADR |
-|---------|-----|
-| {{DECISION}} | adr/{{YYYYMMDD}}-{{SLUG}}.md |
+- Модель данных — {{DATA_MODEL}}.
+- Публичные операции, ошибки и совместимость — {{API_DESIGN}}.
+- Зависимости и условия их доступности — {{DEPENDENCY_1}}.
 
-## Data Model
+## Проверки
 
-{{DATA_MODEL}}
+- Модульные сценарии — {{UNIT_SCOPE}}.
+- Взаимодействие компонентов — {{INTEGRATION_SCOPE}}.
+- Для каждого REQ укажите хотя бы одну проверку и ожидаемый результат.
 
-## API Design
+## Наблюдаемость
 
-<!-- Эндпоинты/контракты, если применимо. -->
-{{API_DESIGN}}
+| Метрика | Тип | Порог оповещения |
+|---|---|---|
+| {{METRIC}} | {{METRIC_TYPE}} | {{THRESHOLD}} |
 
-## Testing Strategy
+## Откат
 
-- Unit: {{UNIT_SCOPE}}
-- Integration: {{INTEGRATION_SCOPE}}
-- Покрытие REQ: каждое требование → минимум один тест
+Опишите действие при превышении порога или объясните, почему отдельный откат не требуется.
 
-## Rollback
-
-<!-- Заполнять, если изменение рискованное (миграции, внешние интеграции, платежи). Иначе: "Not required: <почему>". -->
-- Триггер: {{ROLLBACK_TRIGGER}}
-- Шаги: {{ROLLBACK_STEPS}}
-
-## Observability
-
-<!-- Метрики/алерты этой фичи. Глобальный стек — specs/architecture.md. -->
-
-| Метрика | Тип | Порог алерта |
-|---------|-----|--------------|
-| {{METRIC}} | counter/gauge/histogram | {{THRESHOLD}} |
-
-## Dependencies
-
-- {{DEPENDENCY_1}}
+- Условие — {{ROLLBACK_TRIGGER}}.
+- Действия и проверка восстановления — {{ROLLBACK_STEPS}}.

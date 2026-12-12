@@ -1,155 +1,43 @@
 ---
-status: in-review
-owner: {{OWNER}}
+status: draft
+owner: "{{OWNER}}"
 ---
 
-# AGENTS.md — AI Agent Instructions
+# Правила работы в проекте
 
-> Primary instruction set for AI agents. Read this file FIRST.
-> Gates: `sdd approve` (hash in `approvals/`) or merged MRs (CODEOWNERS); `sdd validate` and the pre-commit hook enforce them.
+**Проект** — {{PROJECT}}. {{ONE_LINE_DESCRIPTION}}
 
-## Project Overview
+**Рабочая среда** — {{LANGUAGE}} {{VERSION}}, {{FRAMEWORK}}, {{PACKAGE_MANAGER}}.
 
-{{PROJECT}} — {{ONE_LINE_DESCRIPTION}}
+| Проверка | Как выполнить |
+| --- | --- |
+| Сборка | {{BUILD_COMMAND}} |
+| Тесты | {{TEST_COMMAND}} |
+| Стиль | {{LINT_COMMAND}} |
 
-- Business context: `prd/core.md` (KPI, personas, non-goals — reference by ID, do not duplicate content)
+До Gate 1 замените поля в фигурных скобках. Если проверка неприменима, опишите причину и доступную альтернативу. Команды относятся к продукту. Для текстового проекта подойдёт чтение сценария по шагам и проверка ссылок.
 
-## Toolchain
+## Начало сессии
 
-{{LANGUAGE}} {{VERSION}} | {{FRAMEWORK}} | {{PACKAGE_MANAGER}}
+- Прочитай задание человека. Проверь `git status --short --branch` и текущую ревизию. В пустом репозитории сначала договорись о начальном коммите.
+- Для нового проекта начни с [описания продукта](prd/core-TEMPLATE.md). После его одобрения подготовь правила, архитектуру и [конституцию](specs/constitution.md). Попроси человека принять их на Gate 1 и утвердить [реестр ресурсов](specs/resources.md).
+- Для продолжения найди задачу по [индексу](specs/INDEX.md) и журналу в её каталоге. При расхождении сверь фактические файлы и историю Git. Не затирай локальные изменения.
+- Сверь владельца, исполнителя, последнюю утверждённую ревизию и список затронутых ресурсов. Если кто-то меняет тот же ресурс или новую версию плана ещё не получили все исполнители, согласуй порядок с человеком.
+- Обозначь, что проверишь и какую запись добавишь в журнал. Не начинай реализацию без назначения и одобренных документов текущего этапа.
 
-- Build: `{{BUILD_COMMAND}}`
-- Test: `{{TEST_COMMAND}}`
-- Lint: `{{LINT_COMMAND}}`
-- Process checks: `sdd validate` (all commands also as `python -m sddcp …`)
+## Порядок работы
 
-## Naming & Statuses (single source)
+1. **Выбор маршрута.** Прочитай [таблицу типов](README.md) и нужный профиль. Если работа меняет цели продукта или объединяет несколько спецификаций, начни с [инициативы](prd/initiatives/TEMPLATE.md).
+2. **Требования.** Договорись об уникальном `<type>-<slug>`. Создай каталог в `SDD/specs/` и скопируй шаблоны. Заполни `spec.md` для quick или `requirements.md` для остальных типов. Источник укажи в `origin`. Неясность пометь `[NEEDS CLARIFICATION: вопрос]` и вынеси на обсуждение. У каждого требования есть ID и наблюдаемый результат. После проверки переведи текст в `in-review` и передай человеку на Gate 2.
+3. **План.** После Gate 2 для обычной задачи заполни `plan.md` и `tasks.md`. Проверь затронутые модули, зависимости и решения в `SDD/adr/`. Добавление ресурса требует отдельного решения по реестру. Назови риски, способ отката и проверки. Представь план вместе со списком задач на Gate 3. У quick эти сведения входят в `spec.md`.
+4. **Выполнение.** Выбери только назначенный шаг с завершёнными зависимостями. Соотнеси его с `REQ-NN`. Работай в отдельной ветке. Перед коммитом проверь `git diff --cached`. Назови в сообщении спецификацию и номер задачи, если он есть. В [журнале](specs/templates/journal.md) оставь ревизию, фактические результаты и нерешённые вопросы.
+5. **Приёмка.** Проверь [критерии готовности](specs/definition-of-done.md) и условия самой задачи. Передай человеку проверяемую ревизию, список изменений, сведения о прогоне и ограничения. Отдельно назови непроверенное. После решения на Gate 4 человек завершает спецификацию, а при объединении обновляет индексы.
 
-- Spec directory: `specs/<type>-<slug>/`, type ∈ `quick | feat | ai | fix | refactor | infra | arch | analysis | ops`.
-  Identity = slug + `uid` (uuidv7); `seq` is allocated by coordination — **never pick a number or rename a spec.** Create specs only via `sdd new <type> <slug> --owner <user>` (`owner` = your commit login).
-- Task class = profile: `feat/ai/fix/refactor → dev`, `infra → devops`, `arch → architecture`, `analysis → analysis`, `ops → ops`, `quick → quick`. Read `profiles/<class>.md` at intake: resource kinds, risk policy, gates, DoD, skills, lease TTL.
-- Statuses (front matter `status:`): `draft → in-review → approved → done`; abandoned = `dropped`.
-- Priorities: `P0` critical · `P1` high · `P2` normal · `P3` low.
-- Acceptance criteria: Given / When / Then.
-- Requirement IDs `REQ-NN`, `NFR-NN` are local to their spec; cross-spec reference = `<spec-id>#REQ-NN`. Never renumber existing IDs.
-- Resources: `resources: [kind:name]` in `plan.md` (`spec.md` for quick) — IDs from the registry (`specs/resources.md`, gate `registry`; `kind ∈ cmp|db|env|pipeline|secret|system|doc|data|contract|service`). New resource → add a registry row first; tasks may narrow: `(resources: kind:name)`.
-- Task line: `- [ ] T-NN [P0] text → REQ-NN (deps: T-NN | —) (resources: kind:name)`.
-- Code commits (any path outside the process-doc prefixes — by default only `SDD/`; the project's own `docs/` is code unless `[hooks] doc_prefixes` names it — and `exempt_prefixes`; `tests/` and `githooks/` are code) carry **both** `spec: <type>-<slug>` and `Lease: <lease_id>`; the commit-msg hook enforces them (`[hooks] require_lease`). Docs-only, merge/revert/fixup exempt; a step outside a task: `spec: none`.
-- Missing information → `[NEEDS CLARIFICATION: what]` in the draft and ask; validate blocks `approved`/`done` with it.
+## Границы полномочий
 
-## Workflow Phases
-
-### Phase 0: Intake
-
-Classify before working:
-
-1. Fits one page, no architectural decisions, no new dependencies → **quick**.
-2. Normal unit of work → matching type: behaviour/code → `feat|ai|fix|refactor`; environments/pipelines → `infra`; boundaries, contracts, storage → `arch`; a question before deciding → `analysis`; live-system incident → `ops`.
-3. Spans multiple specs, or changes KPI / scope / personas → **initiative** (charter in `prd/initiatives/`; core changes via `prd/prompts/amend.md`).
-4. Unsure → ASK the user.
-
-Then read `profiles/<class>.md` and the skills it lists.
-
-### Phase 1: Project Init (once per project)
-
-When `specs/constitution.md` has status `draft` and `prd/core.md` exists:
-
-1. Fill `specs/constitution.md` and `specs/architecture.md`; the **Resources registry** lives in `specs/resources.md` (`kind:name`, dependencies, owners); ADR per significant decision.
-2. Fill placeholders in this file.
-3. **STOP → GATE 1** (`sdd approve gate1` or MR).
-
-### Phase 2: Specify
-
-1. `sdd new <type> <slug> --owner <user>` (reserves slug + `seq` via coordination).
-2. Fill `requirements.md` (or `spec.md`). Set `origin:` — core IDs, an initiative path, `incident:<id>`, or `none`.
-3. Status `in-review`. **STOP → GATE 2.** Quick: no plan/GATE 3 — GATE 2 approves the spec, GATE 4 accepts the result.
-
-### Phase 3: Plan
-
-1. Order: planning starts with the graph — `impact`, `why`, `history` first, conclusions cross-checked with grep; `changes()` for recent decisions.
-2. Fill `plan.md`; set `resources:`; new ADR for each significant decision, then `emit(decision, resources=…)` so in-flight sessions see it.
-3. Status `in-review`. **STOP → GATE 3.**
-
-### Phase 4: Implement (coordinated)
-
-1. Fill `tasks.md` from the approved plan: deps and `(resources: …)` are what `ready()` schedules on — make them honest.
-2. Loop per task: `ready(spec_id=…)` → `claim(target)` → work in your task branch (see Branching & Merge) → tests + linter → commit with both trailers → `release(lease_id, done)` → `sdd task done <spec-id>#T-NN --check` (refusal → re-claim, commit under the new `Lease:`, release) → push/MR. Never edit `tasks.md` in a task branch: `[x]` is set on `main` by the integrator after merge, only if a merged commit carries the `Lease:` of your `released(done)` (events within retention); until then the task is `completed_pending`. One active task per holder, one lease — one task; long runs — `sdd coord run -- <cmd>` (leases expire silently).
-3. `claim` → `ok:false` (held target or direct footprint overlap): next candidate. `ready()` empty but `excluded[]` not: wait or agree with the `blocked_by` holder. `reason: unknown`: lease of another checkout/session (`coord_status().holder`). `lost`/`failed`/`advisory` → below.
-4. A `decision`/`resource_changed` event overlapping your resources → STOP, read the ADR, adapt the plan (amend → re-approve if it changes). A `merged` event naming your spec/target → `sdd sync` (it reports it as `merged_mine`; rebase your next-task branch), then continue.
-5. Risk classes (profile): read/draft/branch code → proceed; side-effect → profile policy (ask); prod side-effect or merge → human approval.
-6. A task fails 3 times → STOP and ask. Discovered bug/debt/infra need → new `fix`/`refactor`/`infra` spec (never fix silently).
-
-### Phase 5: Wrap-up
-
-1. `sdd validate --fix`; `sdd graph ingest`.
-2. Non-obvious findings → `memory/lessons.md`; `analysis` → `report.md`; `ops` → evidence in `journal.md`, postmortem, `fix` spec.
-3. Registry/contract changed → `emit resource_changed` (target `kind:name`); ADR written → `emit decision` (target `ADR-<stem>`; `sdd adr amend` emits it); both with `summary`, `resources`.
-4. Release your leases. **STOP → GATE 4** (`sdd approve <ID> gate4` / MR); never set `done` by hand.
-5. **GATE 4 = evidence + DoD**, checked by the command, not by attention: a run older than the last code commit, an unchecked DONE item — refused; a bypass is marked, not hidden. Write the journal run line (`sdd task evidence <id> "e2e N/N"`) before the last `release` (`skills/gate-in-mr`).
-
-## Branching & Merge
-
-- One task = one branch = one holder: `spec/<spec-id>/<T-NN>` (quick: `spec/<spec-id>`), one worktree per session (`git worktree add ../wt-<session> -b spec/<id>/<T-NN>`); never work on `main` or someone else's branch.
-- A bare `spec/<spec-id>` is **only for a quick spec**: git cannot create it once a task branch exists, and the reverse order fails too (`rc 128`).
-- A flat `spec/<id>-T-NN` is forbidden: git creates it silently, but it is **not recognised by** the branch-name parser, so `sync` stops warning that your lease is lost (`skills/rebase-mr`).
-- `chain_ready[]` — a dep you `released(done)`, not yet `[x]`: branch `T-N+1` off your OWN `spec/<id>/T-N`, each commit with its task's `Lease:`, rebase after `T-N` lands, drop it with `claim(T-N)` → `release(abandoned)`. Same spec and holder only (`skills/rebase-mr`).
-- Finish a task: `git rebase main` → tests → commit → `release(done)` → push/MR. Merge into `main` is the integrator's/human's step per `risk_merge` — agents never merge.
-- `journal.md` is derived data written on `main` — never commit it in a task branch. `INDEX.md` merges as `ours` (driver once per clone); after any merge run `sdd validate --fix` (`skills/rebase-mr`).
-- An external `sdd` (no vendored `sddcp/`): pin it — `sdd version --pin`; `enforce = true` makes the hooks refuse a mismatch (`skills/rebase-mr`).
-- `sdd.toml [gates] mode = "mr"`: a gate is a merged MR and `sdd approve` refuses (`SDD/README.md` §Гейты; `sdd gates check` in CI). `sdd new` in this mode writes the main doc `in-review` itself; commit before push — `pre-push` refuses a branch not ahead of the default. **Never set `approved`/`done` yourself.**
-
-## Review Recipe
-
-- Reviewer ≠ owner (`--self` only solo, marked); the gate is one docs-only commit, in `mr` status-only on the author's head, no second MR. The criterion is «the gated doc is not substantively changed AFTER the gate commit»; exception — gate4 of a spec with `tasks.md` goes off `main`, because the bot places `[x]` at merge (`skills/gate-in-mr`).
-- Remarks → a list to the owner; never change statuses or edit the spec under review. Editing an approved doc: `status: in-review` **and** tell the reviewer — the gate needs re-approve (`skills/remark-channel`).
-
-## Lost / Failed / Handed off
-
-- `renew` → `lost`: stop, `changes()`, re-claim — and your next commit carries the **new** `Lease:` (a stale id passes the hook; then `[x]` is never set). `ok:false` means the work is no longer yours: push `wip/<holder>/<T-NN>`, one line in `journal.md`, next candidate (`skills/lease-lost`).
-- BEFORE a run longer than the TTL: `sdd test` renews your `task:`/`spec:` leases, any other long command goes through `sdd coord run -- <cmd>`, by hand `sdd coord keepalive <lease_id>`.
-- `release` → `lost` with the work committed: re-claim and `release(done)` at once with a note naming the lost lease and its commits.
-- 3 failures → `release(failed, note)` and ask; dropped on instruction → `release(abandoned)`; only a human hands a lease over (`release --force`). Stopping without releasing holds the target till the TTL.
-
-## Coordination Unavailable (advisory mode)
-
-- `mode: advisory` (store unreachable after a retry): read, draft, continue targets you already hold in your branch; no new claims, side-effects or merges.
-- Log `ADVISORY <target> <ISO-ts> <what>` in `memory/personal/<holder>.md`; when back: re-`claim` the same targets, `changes()` from your cursor, reconcile, drop the lines.
-
-## Judgment Boundaries
-
-### ALWAYS (auto-approve)
-- Read any file; run tests, linters, `sdd …`, graph MCP tools; `sdd new`; update `memory/lessons.md`; claim/renew/release your own leases.
-
-### ASK FIRST
-- Anything at GATE 1–4; adding dependencies; changing public API contracts or DB schema; deleting files; deviating from an approved `plan.md`; editing `prd/core.md`; side-effects per the class profile; overriding another holder's lease.
-
-### NEVER
-- Code without an approved spec/plan (except an approved quick spec).
-- Work on a target another holder has claimed; edit spec documents of a spec you don't hold.
-- Edit `approvals/`, `specs/INDEX.md`, `adr/INDEX.md` by hand; modify `specs/templates/`, `profiles/` frontmatter, `prd/prompts/`, an existing ADR's Decision (clarify: `sdd adr amend`; change: supersede).
-- Renumber, rename or reuse IDs; delete requirements (mark `dropped`).
-- Force-declare a gate passed, skip `sdd validate`, ignore failing tests, delete tests to pass, commit secrets, run prod side-effects without the profile's approval.
-
-## Context Map
-
-- `specs/constitution.md` (**read first**) · `prd/core.md` · `specs/architecture.md` · `specs/resources.md` (Resources registry) · `profiles/<class>.md` · `specs/definition-of-done.md` · `adr/` · `memory/lessons.md`; contract/graph docs — root `AGENTS.md`.
-- Graph answers carry their own freshness (`ingested_at`, `stale`); `impact`/`why` stay advisory.
-
-## Session Startup Sequence
-
-1. Read this file and `specs/constitution.md`.
-2. `coord_status` (`holder` = `.sdd/session`) · `sdd sync` — ff-merge + events since your cursor; **rc 3 = stop and act**.
-3. `specs/INDEX.md` — your specs in `approved`/`in-review`; `ready()`.
-4. `memory/lessons.md` — skim headers.
-5. `sdd validate` — fix process issues first; then `ready(spec_id=…)`, or Phase 0 for a new task.
-6. Branch cleanup, **yours only** — «yours» = the tip commit's `%(authorname)`, not the name prefix: merged into `refs/remotes/<remote>/<default>` → `git branch -d`; in progress → keep; closed without merge → journal the head sha first (`skills/rebase-mr`).
-
-Do not preload the repository: read spec folders only when working on them.
-
-## Code Style
-
-{{CODE_STYLE_RULES}}
-
-## File Structure
-
-{{FILE_STRUCTURE_DESCRIPTION}}
+- Агент готовит черновики, переводит их в `in-review`, выполняет назначенную работу и фиксирует факты проверок. Только человек ставит `approved` или `done`, подтверждает выполнение задач и оформляет [решение](approvals/README.md).
+- Требования нумеруются внутри спецификации. Не переиспользуй номера и не переписывай историю. Для отказа от требования оставь его ID, причину и пометку `dropped`. Для пересмотра принятого архитектурного решения создай новое со ссылкой на прежнее.
+- Если меняется утверждённое содержание, останови затронутый шаг. Представь изменение и последствия человеку, верни документ на согласование и дождись повторного решения. Чужие назначения не меняй.
+- Сначала получи согласие на изменения внешних интерфейсов, структуры данных, производственной среды, установку зависимостей, удаление файлов и слияние. Ранее согласованное действие повторного вопроса не требует, пока его объём не изменился.
+- При обнаружении новой проблемы зафиксируй её отдельно. После трёх неудачных попыток сообщи человеку, что пробовал и что мешает. При перерыве подготовь [передачу](skills/handoff.md).
+- Не записывай секреты и персональные данные в примеры, историю Git и отчёты о проверках.

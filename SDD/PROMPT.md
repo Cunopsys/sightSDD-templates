@@ -1,25 +1,16 @@
-# First Prompt
+# Стартовый запрос
 
-Copy the block below into your AI agent to start a session.
+Скопируйте блок в чат агента. Укажите цель или путь к существующей спецификации.
 
-```
-Read AGENTS.md first — it contains your complete instruction set.
-Then follow its Session Startup Sequence.
+~~~text
+Прочитай AGENTS.md и SDD/AGENTS.md в этом репозитории. Проверь ветку, состояние файлов и последние записи в журнале задачи. Береги незавершённую работу других участников.
 
-If specs/constitution.md still has status draft and prd/core.md exists
-(or a project description is given below) — run Phase 1 (Project Init)
-and STOP at GATE 1.
+Если это новый проект, помоги подготовить SDD/prd/core.md. Назови открытые вопросы и дождись решения человека. После одобрения подготовь документы для Gate 1 и реестр ресурсов.
 
-If there is an active spec (status approved, unfinished tasks) —
-call ready(spec_id=...) and claim the first candidate; never take a task
-another holder has claimed.
+Если задача новая, предложи подходящий шаблон и проверяемые критерии. Если спецификация уже есть, сверь статус, последнее решение, зависимости и назначение. Продолжай с первого доступного шага в согласованной области.
 
-If I give you a new task — start from Phase 0 (Intake): classify it
-as quick / standard / initiative and proceed per AGENTS.md.
+На очередной точке согласования покажи, что именно нужно проверить, и остановись до решения человека. Не отмечай невыполненные проверки как успешные.
 
----
-
-PROJECT DESCRIPTION (optional, for new projects):
-
-<что делает продукт, для кого, ключевые фичи, ограничения, стек>
-```
+Цель или спецификация: …
+Ограничения: …
+~~~

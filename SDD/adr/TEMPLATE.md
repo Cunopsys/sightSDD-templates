@@ -1,39 +1,41 @@
-# ADR-{{YYYYMMDD}}-{{SLUG}}: {{TITLE}}
+# ADR-{{YYYYMMDD}}-{{SLUG}} — {{TITLE}}
 
-> **Status:** Proposed | Accepted | Superseded
-> **Date:** {{DATE}} · **Author:** {{AUTHOR}}
-> **Supersedes:** — · **Superseded by:** —
+| Поле | Значение |
+|---|---|
+| Статус | Proposed |
+| Дата | {{DATE}} |
+| Автор | {{AUTHOR}} |
+| Спецификация | {{SPEC_LINK}} |
+| Ресурсы | {{RESOURCES}} |
+| Заменяет | — |
+| Заменено на | — |
 
-## Y-Statement
+## Контекст и выбор
 
-> In the context of {{SITUATION}},
-> facing {{CONCERN}},
-> we decided {{DECISION}}
-> to achieve {{GOAL}},
-> accepting {{TRADEOFF}}.
+В условиях {{SITUATION}} возникло ограничение {{CONCERN}}. Предлагаем {{DECISION}}, чтобы добиться {{GOAL}}. Цена этого выбора — {{TRADEOFF}}.
 
-## Options Considered
+## Сравнение вариантов
 
-| Option | Pros | Cons |
-|--------|------|------|
-| {{OPTION_1}} | {{PROS}} | {{CONS}} |
-| {{OPTION_2}} | {{PROS}} | {{CONS}} |
-| Do nothing | {{PROS}} | {{CONS}} |
+Укажите единые критерии сравнения и исходные данные для оценки.
 
-## Decision
+| Вариант | Преимущества | Издержки и риски |
+|---|---|---|
+| {{OPTION_1}} | {{PROS_1}} | {{CONS_1}} |
+| {{OPTION_2}} | {{PROS_2}} | {{CONS_2}} |
+| Сохранить текущее устройство | {{BASELINE_PROS}} | {{BASELINE_CONS}} |
+
+## Решение
 
 {{DECISION_DETAIL}}
 
-## Consequences
+## Последствия
 
-**Positive:** {{POSITIVE}}
-**Negative:** {{NEGATIVE}}
+- Ожидаемые преимущества — {{POSITIVE}}.
+- Ограничения и новые обязательства — {{NEGATIVE}}.
+- Признак, при котором решение нужно пересмотреть, — {{REVISIT_IF}}.
 
-## Related
+## Принятие и уточнения
 
-- Spec: {{SPEC_LINK}}
+Запишите дату, автора решения и ссылку на его одобрение с полным Git SHA оцениваемого коммита. Человек фиксирует принятие в этой записи и в `SDD/adr/INDEX.md`.
 
-<!-- ADR append-only: решение изменилось → новый ADR со ссылкой Supersedes,
-     в старом проставить Superseded by. Y-Statement/Options/Decision/Consequences не меняются —
-     `sdd validate` и CI (commit-range) отвергают такие правки. Уточнение без смены решения —
-     `sdd adr amend <stem> --spec <id> --title … --text …`: датированный раздел «Уточнения» + событие decision. -->
+После принятия сохраняйте исходные аргументы и выбор. Для уточнения добавьте ниже дату, автора, причину и текст разъяснения. Для смены решения создайте отдельную запись, свяжите её с прежней полями «Заменяет» и «Заменено на» и обновите индекс.

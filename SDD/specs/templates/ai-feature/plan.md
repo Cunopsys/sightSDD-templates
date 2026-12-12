@@ -1,66 +1,57 @@
 ---
-id: {{ID}}
+id: "{{ID}}"
 doc: plan
 status: draft
-resources: []        # kind:name из реестра ресурсов (specs/resources.md)
+resources: []
 ---
 
-# Plan: {{TITLE}} (AI feature)
+# План — {{TITLE}}
 
-## Approach
+> Укажите в `resources` затрагиваемые `kind:name` из `SDD/specs/resources.md`. Если список пуст, объясните причину. Подготовьте `tasks.md` до Gate 3.
+
+## Подход и выбор модели
 
 {{APPROACH}}
 
-## Model Selection
-
-<!-- Выбор модели = архитектурное решение → ADR со сравнением вариантов. -->
-
 | Параметр | Значение |
-|----------|----------|
-| Модель (основная) | {{MODEL}} ({{HOSTING}}: API / self-hosted) |
-| Модель (fallback) | {{FALLBACK_MODEL}} или деградация до {{DEGRADED_MODE}} |
-| Контекст / лимиты | {{CONTEXT_BUDGET}} |
-| ADR | adr/{{YYYYMMDD}}-model-selection.md |
+|---|---|
+| Основная модель, версия и размещение | {{MODEL}}, {{VERSION}}, {{HOSTING}} |
+| Резервная модель или упрощённый режим | {{FALLBACK_MODE}} |
+| Лимиты контекста, ожидания и повторных вызовов | {{LIMITS}} |
+| Сравнение вариантов | `SDD/adr/{{YYYYMMDD}}-{{SLUG}}.md` |
 
-## Prompt Strategy
+## Промпты и ответы
 
-- Структура промпта: {{PROMPT_STRUCTURE}}
-- Промпты хранятся: {{PROMPT_LOCATION}} (версионируются вместе с кодом)
-- Парсинг ответа: {{OUTPUT_FORMAT}} (structured output / JSON schema / текст)
+- Структура и версионируемое расположение промптов — {{PROMPT_STRUCTURE}}, {{PROMPT_LOCATION}}.
+- Формат ответа, проверка и обработка ошибок — {{OUTPUT_FORMAT}}.
+- Внешние зависимости — {{DEPENDENCY_1}}.
 
-## Evaluation
+## Проверка качества
 
-<!-- Без eval AI-фича не считается done (DoD профиль ai). -->
+- Набор, версия, количество примеров и место хранения — {{DATASET}}, {{VERSION_DATA}}, {{SIZE}}, {{DATASET_LOCATION}}.
+- Способ повторения оценки AIQ-01 и AIQ-02 — {{EVAL_METHOD}}.
+- Исходные показатели и правила сравнения — {{BASELINE}}.
+- Бюджет и профиль вызовов — {{COST_BUDGET}}.
 
-- Eval-набор: {{DATASET}} ({{SIZE}} примеров; где лежит: {{DATASET_LOCATION}})
-- Метрики: соответствуют критериям качества (AIQ) из requirements
-- Запуск: {{EVAL_COMMAND}}
-- Baseline для сравнения: {{BASELINE}}
+## Данные и конфиденциальность
 
-## Data & Privacy
+Укажите, какие данные получает модель, как исключаются лишние сведения и сколько сохраняется результат.
 
-- Что уходит в модель: {{DATA_SENT}}
-- PII: {{PII_HANDLING}}
+{{DATA_SENT}}
 
-## Testing Strategy
+{{PII_HANDLING}}
 
-- Unit: парсинг ответов, fallback-логика (с записанными ответами модели, без сети)
-- Integration: {{INTEGRATION_SCOPE}}
-- Eval: прогон набора на каждое изменение промпта/модели
+## Проверки и откат
 
-## Rollback
+Проверьте обработку записанных ответов без сети, резервный сценарий и интеграцию {{INTEGRATION_SCOPE}}. После смены модели или промпта повторите оценку на согласованном наборе.
 
-- Триггер: {{ROLLBACK_TRIGGER}} (например, AIQ-01 ниже порога / стоимость выше бюджета)
-- Шаги: {{ROLLBACK_STEPS}} (feature flag → деградированный режим)
+- Условие отключения или перехода на резервный режим — {{ROLLBACK_TRIGGER}}.
+- Способ переключения и проверка результата — {{ROLLBACK_STEPS}}.
 
-## Observability
+## Наблюдаемость
 
-| Метрика | Тип | Порог алерта |
-|---------|-----|--------------|
-| latency p95 вызова модели | histogram | {{THRESHOLD}} |
-| доля fallback-ответов | gauge | {{THRESHOLD}} |
-| стоимость / час | counter | {{THRESHOLD}} |
-
-## Dependencies
-
-- {{DEPENDENCY_1}}
+| Метрика | Порог оповещения |
+|---|---|
+| Задержка p95 | {{LATENCY_LIMIT}} |
+| Доля резервных ответов | {{FALLBACK_LIMIT}} |
+| Стоимость в час | {{HOURLY_LIMIT}} |
