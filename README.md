@@ -4,11 +4,15 @@
 
 **English** · [Русский](README.ru.md)
 
+[Get the templates](#set-up-your-project) · [Try the sign-in example](https://cunopsys.github.io/sightSDD/#demo) · [Compare editions](https://cunopsys.github.io/sightSDD/#choose)
+
 sightSDD gives you Markdown templates and a workflow for describing how a feature should work, breaking it into tasks, and deciding how to test it before you write code.
 
 Keep decisions alongside the code in **Markdown and Git**. When another developer takes over or you start a new chat, the specification and journal show what you agreed on, what you tested, and where to pick up.
 
 For a small change, a short spec and a journal are enough. For a larger feature, use separate templates for requirements, a plan, and tasks. You can manage all of them with Git and a text editor.
+
+**Which edition should I use?** These templates work with Git and a text editor. For automated checks and parallel work across branches, see the [sightSDD platform](https://github.com/Cunopsys/sightSDD).
 
 ## An example from an online store
 
@@ -40,7 +44,9 @@ If the heart icon lights up but the list is empty after a refresh, you know exac
 
 ## Set up your project
 
-Download the [English kit](https://github.com/Cunopsys/sightSDD-templates/releases/latest/download/sightSDD-templates-en.zip) or open the `en/` directory in this repository. All project paths below are relative to your project root. If you already use version 0.2.x, keep your current layout and compare your files with the contents of `ru/`. Preserve your completed documents, decisions, and journals.
+Download the [English kit](https://github.com/Cunopsys/sightSDD-templates/releases/latest/download/sightSDD-templates-en.zip) or open the `en/` directory in this repository. All project paths below are relative to your project root.
+
+**Updating an existing project?** Compare your files with the kit in the language you use. Merge changes on a separate branch and keep your completed documents, decisions and journals.
 
 1. Copy the `SDD/` directory, `AGENTS.md`, and `docs/future.md` into your project root. If those paths exist, compare them on a separate branch and merge the instructions while preserving existing constraints. Keep this README as a reference and keep your product's README in place.
 2. Run `git init` if you don't have a repository yet. Decide who approves changes and who records the decisions. If you're working alone, mark your own approvals as `self-approved`. Changes to rules or state also need an [independent reviewer](en/SDD/skills/independent-review.md).
