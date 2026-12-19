@@ -6,13 +6,19 @@
 
 [Get the templates](#set-up-your-project) · [Try the sign-in example](https://cunopsys.github.io/sightSDD/#demo) · [Compare editions](https://cunopsys.github.io/sightSDD/#choose)
 
-sightSDD gives you Markdown templates and a workflow for describing how a feature should work, breaking it into tasks, and deciding how to test it before you write code.
+## From idea to acceptance with Markdown and Git
 
-Keep decisions alongside the code in **Markdown and Git**. When another developer takes over or you start a new chat, the specification and journal show what you agreed on, what you tested, and where to pick up.
+sightSDD gives developers and AI agents a shared set of templates for planning a change and checking the result.
 
-For a small change, a short spec and a journal are enough. For a larger feature, use separate templates for requirements, a plan, and tasks. You can manage all of them with Git and a text editor.
+- Describe how a feature should behave and how to test it.
+- Link tasks to requirements and identify which tasks depend on others.
+- Record architectural decisions and the reasons behind them.
+- Document what you tested, which commit you checked and who accepted it.
+- Hand work to another developer or agent with a clear next step.
 
-**Which edition should I use?** These templates work with Git and a text editor. For automated checks and parallel work across branches, see the [sightSDD platform](https://github.com/Cunopsys/sightSDD).
+Start small. A short spec and a journal are enough for a small change. For a larger feature, use separate templates for requirements, planning and tasks.
+
+**All you need is Git and a text editor.** For automated checks and coordination across branches, try the [sightSDD platform](https://github.com/Cunopsys/sightSDD).
 
 ## An example from an online store
 
